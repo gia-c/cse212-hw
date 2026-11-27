@@ -165,15 +165,19 @@ public class LinkedList : IEnumerable<int>
     public void Replace(int oldValue, int newValue)
     {
         // TODO Problem 4
-         Node? curr = _head;
-
+         Node? curr = _head; // Creamos una variable llamada curr (current) que apunta al primer nodo de la lista.
+        // Mientras exista un nodo, seguimos recorriendo la lista. 
+        // Cuando lleguemos al final, curr será null y el ciclo terminará.
         while (curr is not null)
         {
+            // Comprobamos si el valor almacenado en el nodo actual es igual 
+            // al valor que queremos reemplazar.
             if (curr.Data == oldValue)
             {
+                //Si encontramos una coincidencia, cambiamos su valor por newValue.
                 curr.Data = newValue;
             }
-
+            // Avanzamos al siguiente nodo para continuar buscando.
             curr = curr.Next;
         }
     }
